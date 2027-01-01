@@ -319,7 +319,7 @@ const leclercPage = (w, i) => (root) => {
     <h1 aria-label="${esc(w.title)}">${w.title.split(' ').map((word, n) => `<span class="rise" aria-hidden="true"><span style="--i:${n}">${esc(word)}</span></span>`).join(' ')}</h1>
     <div class="project__intro"><p class="eyebrow muted">OVERVIEW</p><p class="project__overview">${esc(w.overview)}</p></div>
   </header>
-  <div class="project__hero">${picture(root, { ...w.thumb }, { lazy: false })}</div>
+  <div class="project__hero">${lcVid(root, 'lookbook', 1600, 900, 'A 3D leaflet flipping through the 2x1 leaflet, the toy campaign and the 2027 covers')}</div>
   <dl class="project__meta">
     <div><dt>YEAR</dt><dd>${esc(w.year)}</dd></div>
     <div><dt>ROLE</dt><dd>${esc(w.role)}</dd></div>
@@ -336,7 +336,7 @@ const leclercPage = (w, i) => (root) => {
       <div><dt>180 × 270 mm</dt><dd>Trim size, 5 mm bleed</dd></div>
       <div><dt>PDF/X-1a</dt><dd>Newsprint profile for the rotary press</dd></div>
     </dl>
-    <figure class="lc__wide">${lcVid(root, 'leaflet-3d', 1280, 720, '3D preview of the printed leaflet')}<figcaption>3D preview on newsprint, sent to the store before going to press.</figcaption></figure>
+    <figure class="lc__wide">${lcVid(root, 'leaflet-3d-v2', 1280, 720, 'The 32-page leaflet in 3D')}<figcaption>The 32 pages, rendered in 3D.</figcaption></figure>
   </section>
 
   <section class="lc__sec">
