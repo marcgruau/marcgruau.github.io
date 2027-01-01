@@ -38,6 +38,25 @@
   "featuredOrder": 2
  },
  {
+  "slug": "e-leclerc-pamplona",
+  "title": "E.LECLERC PAMPLONA",
+  "category": "RETAIL CAMPAIGNS & EDITORIAL DESIGN",
+  "year": "2027",
+  "overview": "Leaflets and campaigns for the E.Leclerc hypermarket in Pamplona: a 32-page 2x1 leaflet taken from blank grid to press, rolled out across outdoor, press, web and social, plus a toy campaign and a new cover system for the year.",
+  "description": "",
+  "services": "Leaflet design and print production, campaign adaptations, social video, cover concepts",
+  "role": "Art direction, layout & production",
+  "thumb": {
+   "src": "img/leclerc/hero.webp",
+   "w": 1920,
+   "h": 1080,
+   "alt": "E.Leclerc Pamplona 2x1 January campaign"
+  },
+  "images": [],
+  "featured": true,
+  "featuredOrder": 1.5
+ },
+ {
   "slug": "motion-animated-art",
   "title": "MOTION & ANIMATED ART",
   "category": "MOTION & COVER DESIGN",

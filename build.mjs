@@ -166,7 +166,7 @@ const home = (root) => `<section class="hero">
 <section class="section" id="works">
   <div class="section__head">
     <h2 class="accent" data-fx="char" data-stagger="0.02">Selected Works</h2>
-    <p class="muted">Selected work · 2018 — 2026</p>
+    <p class="muted">Selected work · 2018 — 2027</p>
     <a class="link" href="${root}works/">View all works</a>
   </div>
   <div class="grid">
@@ -210,7 +210,7 @@ const home = (root) => `<section class="hero">
 /* ---------- Works ---------- */
 const worksPage = (root) => `<section class="page-head">
   <h1>All Works</h1>
-  <p class="muted">CRM and lifecycle design, branding and visual identity, motion and cover design. 2018 — 2026.</p>
+  <p class="muted">CRM and lifecycle design, branding and visual identity, motion and cover design. 2018 — 2027.</p>
 </section>
 <section class="grid grid--page">
   ${works.map((w, i) => card(root, w, i < 2, 'h2')).join('\n  ')}
@@ -306,6 +306,83 @@ ${fcDesign.replaceAll('{{ROOT}}', root)}
 </article>`;
 };
 
+/* ---------- E.Leclerc Pamplona case study ---------- */
+const lcImg = (root, name, w, h, alt, sizes = '100vw') => picture(root, { src: `img/leclerc/${name}.webp`, w, h, alt }, { sizes });
+const lcVid = (root, name, w, h, label) => `<video src="${root}video/leclerc/${name}.mp4" poster="${root}video/leclerc/${name}.jpg" width="${w}" height="${h}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(label)}"></video>`;
+const lcPages = [['01', 'cover'], ['02', 'fruit and vegetables'], ['03', 'butcher'], ['05', 'fishmonger'], ['12', 'groceries'], ['16', 'tinned fish'], ['20', 'frozen'], ['23', 'beers'], ['26', 'household'], ['29', 'beauty'], ['31', 'appliances'], ['32', 'back cover']];
+const lcCovers = [['alianzas', 'Alianzas Locales'], ['aniversario', 'Anniversary'], ['gourmet', 'Delicatessen E.Gourmet'], ['hogar', 'Especial Hogar'], ['locos', 'Los días Locos'], ['tecno', 'Especial Tecnología']];
+const leclercPage = (w, i) => (root) => {
+  const prev = works[(i - 1 + works.length) % works.length];
+  const next = works[(i + 1) % works.length];
+  return `<article class="project lc">
+  <header class="project__head">
+    <h1 aria-label="${esc(w.title)}">${w.title.split(' ').map((word, n) => `<span class="rise" aria-hidden="true"><span style="--i:${n}">${esc(word)}</span></span>`).join(' ')}</h1>
+    <div class="project__intro"><p class="eyebrow muted">OVERVIEW</p><p class="project__overview">${esc(w.overview)}</p></div>
+  </header>
+  <div class="project__hero">${picture(root, { ...w.thumb }, { lazy: false })}</div>
+  <dl class="project__meta">
+    <div><dt>YEAR</dt><dd>${esc(w.year)}</dd></div>
+    <div><dt>ROLE</dt><dd>${esc(w.role)}</dd></div>
+    <div><dt>SERVICES</dt><dd>${esc(w.services)}</dd></div>
+  </dl>
+
+  <section class="lc__sec">
+    <div class="lc__txt"><p class="eyebrow muted">(01) LEAFLET</p><h2>2x1 Enero — 32 pages</h2><p>The first local leaflet of the year, in store from 7 to 16 January 2027. The idea turns the “cuesta de enero”, the uphill month, into a downhill run: the 2x1 rides a sledge down the slope. Inside, every page sits on one grid with a single hero product, two to nine offers and one orange label that says what each unit really costs.</p></div>
+    <div class="lc__pages">
+      ${lcPages.map(([n, s]) => lcImg(root, `page-${n}`, 900, 1350, `2x1 Enero leaflet, page ${+n}: ${s}`, '(min-width: 800px) 25vw, 50vw')).join('\n      ')}
+    </div>
+    <dl class="lc__facts">
+      <div><dt>32</dt><dd>Pages, one grid</dd></div>
+      <div><dt>180 × 270 mm</dt><dd>Trim size, 5 mm bleed</dd></div>
+      <div><dt>PDF/X-1a</dt><dd>Newsprint profile for the rotary press</dd></div>
+    </dl>
+    <figure class="lc__wide">${lcVid(root, 'leaflet-3d', 1280, 720, '3D preview of the printed leaflet')}<figcaption>3D preview on newsprint, sent to the store before going to press.</figcaption></figure>
+  </section>
+
+  <section class="lc__sec">
+    <div class="lc__txt"><p class="eyebrow muted">(02) ROLL-OUT</p><h2>One cover, every format</h2><p>The cover was rebuilt, not resized, for each place it had to live: an 8-metre billboard, two local newspapers, in-store screens, the online shop and more than a dozen web banners, down to a 60-pixel strip.</p></div>
+    <figure class="lc__wide">${lcImg(root, 'formats', 2000, 1840, 'Overview of the 2x1 campaign in all its formats')}</figure>
+    <figure class="lc__wide">${lcImg(root, 'valla', 2000, 750, 'Billboard, 8 × 3 m')}<figcaption>Billboard, 8 × 3 m.</figcaption></figure>
+    <div class="lc__duo">
+      <figure>${lcImg(root, 'press', 1600, 1000, 'Newspaper ad', '(min-width: 800px) 50vw, 100vw')}<figcaption>Newspaper ad, 256 × 160 mm.</figcaption></figure>
+      <figure>${lcImg(root, 'square', 1080, 1080, 'Social post', '(min-width: 800px) 50vw, 100vw')}<figcaption>Social post, 1080 × 1080.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="lc__sec">
+    <div class="lc__txt"><p class="eyebrow muted">(03) SOCIAL VIDEO</p><h2>The sledge, in motion</h2><p>Two 15-second vertical cuts for stories and reels, built from the same 3D numerals as the cover.</p></div>
+    <div class="lc__trio">
+      <figure>${lcVid(root, 'reel-a', 720, 1280, '2x1 social video, first cut')}</figure>
+      <figure>${lcVid(root, 'reel-b', 720, 1280, '2x1 social video, second cut')}</figure>
+      <figure>${lcImg(root, 'story', 1080, 1920, 'Story for social media', '(min-width: 800px) 33vw, 100vw')}</figure>
+    </div>
+  </section>
+
+  <section class="lc__sec">
+    <div class="lc__txt"><p class="eyebrow muted">(04) TOY CAMPAIGN</p><h2>Juguetes — 25 % for Three Kings</h2><p>A three-day promotion on 2, 4 and 5 January: press ads, newsletter, banners, posts and animated stories, all from one scene.</p></div>
+    <figure class="lc__wide">${lcImg(root, 'toys-formats', 2000, 1448, 'Toy campaign in its different formats')}</figure>
+    <div class="lc__trio">
+      <figure>${lcVid(root, 'toys-train', 720, 1280, 'Animated story with a toy train')}</figure>
+      <figure>${lcImg(root, 'toys-story', 1080, 1920, 'Story: surprise box', '(min-width: 800px) 33vw, 100vw')}</figure>
+      <figure>${lcImg(root, 'toys-post', 1080, 1350, 'Post: toy train', '(min-width: 800px) 33vw, 100vw')}</figure>
+    </div>
+  </section>
+
+  <section class="lc__sec">
+    <div class="lc__txt"><p class="eyebrow muted">(05) COVERS 2027</p><h2>One strong image per leaflet</h2><p>A proposal for the rest of the year’s twenty local leaflets: keep the campaigns customers already know and change how they are told. One scene that reads at a glance, logo and dates always on top, one price style.</p></div>
+    <div class="lc__covers">
+      ${lcCovers.map(([n, t]) => lcImg(root, `cover-${n}`, 900, 1350, `Cover concept: ${t}`, '(min-width: 800px) 33vw, 50vw')).join('\n      ')}
+    </div>
+    <p class="muted lc__note">Concept covers. Scenes generated with AI; products and prices are placeholders.</p>
+  </section>
+
+  <nav class="project__nav" aria-label="Projects">
+    <a href="${root}${prev.slug}/">← PREVIOUS</a>
+    <a href="${root}${next.slug}/">NEXT →</a>
+  </nav>
+</article>`;
+};
+
 /* ---------- Project ---------- */
 const projectPage = (w, i) => (root) => {
   const prev = works[(i - 1 + works.length) % works.length];
@@ -338,7 +415,7 @@ const pages = [
   { path: 'works', title: 'Works — Marc Gruau', active: 'works', body: worksPage, description: 'Selected projects across CRM and lifecycle design, branding and visual identity, motion and cover design.' },
   { path: 'archive', title: 'Archive — Marc Gruau', active: 'archive', body: archivePage, description: 'Archived works: past experiments, personal photography and client projects from across the years.' },
   { path: 'about', title: 'About — Marc Gruau', active: 'about', body: aboutPage, description: 'Designer, marketing strategist and sound engineer based in Barcelona. Skills, tools, experience and credentials.' },
-  ...works.map((w, i) => ({ path: w.slug, title: `${w.title} — Marc Gruau`, active: 'works', body: (w.slug === 'fast-concept' ? fastConceptPage : projectPage)(w, i), viewer: w.slug === 'fast-concept', description: w.overview, ogImage: w.thumb.src })),
+  ...works.map((w, i) => ({ path: w.slug, title: `${w.title} — Marc Gruau`, active: 'works', body: (w.slug === 'fast-concept' ? fastConceptPage : w.slug === 'e-leclerc-pamplona' ? leclercPage : projectPage)(w, i), viewer: w.slug === 'fast-concept', description: w.overview, ogImage: w.thumb.src })),
 ];
 
 rmSync('dist', { recursive: true, force: true });
